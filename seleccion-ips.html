@@ -15,7 +15,7 @@ header{background:var(--enc);color:#fff;display:flex;align-items:stretch;padding
 header h1{margin:0;font-size:1.75rem;letter-spacing:.04em;padding:16px 0}
 [tabindex]:focus,[tabindex]:focus-visible{outline:none}
 .acciones{margin-left:auto;display:flex;gap:30px}
-.acciones a,.acciones button{font:inherit;color:#fff;background:none;border:0;padding:0 20px;display:flex;align-items:center;cursor:pointer;text-decoration:none}
+.acciones a,.acciones button{font:inherit;color:#fff;background:none;border:0;padding:20px;display:flex;align-items:center;cursor:pointer;text-decoration:none}
 .acciones a:hover,.acciones button:hover{background:rgba(255,255,255,.18)}
 main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
 main.pagina,main.pagina-menu{flex-direction:column;align-items:stretch;justify-content:flex-start}
@@ -30,7 +30,7 @@ h2{margin:0;font-size:1.5rem}
 label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.95rem}
 input,select{font:inherit;padding:11px 12px;border:1px solid var(--borde);border-radius:8px;background:var(--campo);color:var(--texto)}
 input:focus-visible,select:focus-visible,.boton:focus-visible,button:focus-visible,.acciones :focus-visible,.fuente :focus-visible,a:focus-visible{outline:3px solid var(--bc-b);outline-offset:2px}
-.boton{display:block;text-align:center;text-decoration:none;font:inherit;font-weight:600;padding:13px 16px;border-radius:10px;border:0;cursor:pointer}
+.boton{display:block;text-align:center;text-decoration:none;font:inherit;font-weight:600;padding:20px 16px;border-radius:10px;border:0;cursor:pointer}
 .boton.oscuro{background:var(--bo);color:#fff}
 .boton.oscuro:hover{background:var(--bo-h)}
 .boton.claro{background:var(--bc);color:var(--bc-t);border:2px solid var(--bc-b)}
@@ -48,8 +48,10 @@ dialog p{margin:0 0 16px;font-size:1.1rem}
 .dlg-botones .boton{width:var(--w);padding-left:0;padding-right:0;white-space:nowrap}
 main a:not(.boton):not(.dia):not(.ips):not(.tipo):not(.boton-grande){color:var(--texto);font-weight:600}
 .fuente{position:fixed;right:20px;bottom:20px;display:flex;gap:30px;align-items:center;z-index:5}
-.fuente button{background:var(--bo);color:#fff;border:0;border-radius:10px;min-width:44px;height:44px;font-family:inherit;font-weight:700;cursor:pointer}
+.fuente button{background:var(--bo);color:#fff;border:0;border-radius:10px;min-width:44px;padding:20px 14px;line-height:1;font-family:inherit;font-weight:700;cursor:pointer}
 #f-menos{font-size:14px}#f-mas{font-size:22px}
+dialog h2{margin:0 0 16px}
+.dlg-fila{display:flex;justify-content:center;flex-wrap:wrap;gap:30px}
 svg.ic{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 .lista-ips{width:100%;max-width:400px;display:flex;flex-direction:column;gap:16px}

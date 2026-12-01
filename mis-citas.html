@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SAAM - Confirmación de agendamiento</title>
+<title>SAAM - Mis citas</title>
 <script>try{var r=document.documentElement,t=sessionStorage.getItem('saam-tema2');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro';sessionStorage.setItem('saam-tema2',t)}if(t==='oscuro')r.dataset.tema='oscuro';var f=parseInt(sessionStorage.getItem('saam-fuente'));if(f)r.style.fontSize=f+'%'}catch(e){}</script>
 <style>
 :root{--fondo:#eef7f0;--texto:#14301f;--enc:#1b5e35;--tarj:#bfe3c8;--campo:#fff;--borde:#8bbf9b;--bo:#1b5e35;--bo-h:#144a29;--bc:#bfe3c8;--bc-h:#a9d8b5;--bc-t:#1b5e35;--bc-b:#1b5e35;--dlg:#fff;--rojo:#b3261e;--rojo-h:#8f1e18;--gris-b:#6b7570;--dv:#2e7d4f;--dr:#b3261e;--dg:#c9cfcb;--dg-t:#14301f}
@@ -15,7 +15,7 @@ header{background:var(--enc);color:#fff;display:flex;align-items:stretch;padding
 header h1{margin:0;font-size:1.75rem;letter-spacing:.04em;padding:16px 0}
 [tabindex]:focus,[tabindex]:focus-visible{outline:none}
 .acciones{margin-left:auto;display:flex;gap:30px}
-.acciones a,.acciones button{font:inherit;color:#fff;background:none;border:0;padding:0 20px;display:flex;align-items:center;cursor:pointer;text-decoration:none}
+.acciones a,.acciones button{font:inherit;color:#fff;background:none;border:0;padding:20px;display:flex;align-items:center;cursor:pointer;text-decoration:none}
 .acciones a:hover,.acciones button:hover{background:rgba(255,255,255,.18)}
 main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
 main.pagina,main.pagina-menu{flex-direction:column;align-items:stretch;justify-content:flex-start}
@@ -30,7 +30,7 @@ h2{margin:0;font-size:1.5rem}
 label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.95rem}
 input,select{font:inherit;padding:11px 12px;border:1px solid var(--borde);border-radius:8px;background:var(--campo);color:var(--texto)}
 input:focus-visible,select:focus-visible,.boton:focus-visible,button:focus-visible,.acciones :focus-visible,.fuente :focus-visible,a:focus-visible{outline:3px solid var(--bc-b);outline-offset:2px}
-.boton{display:block;text-align:center;text-decoration:none;font:inherit;font-weight:600;padding:13px 16px;border-radius:10px;border:0;cursor:pointer}
+.boton{display:block;text-align:center;text-decoration:none;font:inherit;font-weight:600;padding:20px 16px;border-radius:10px;border:0;cursor:pointer}
 .boton.oscuro{background:var(--bo);color:#fff}
 .boton.oscuro:hover{background:var(--bo-h)}
 .boton.claro{background:var(--bc);color:var(--bc-t);border:2px solid var(--bc-b)}
@@ -48,21 +48,34 @@ dialog p{margin:0 0 16px;font-size:1.1rem}
 .dlg-botones .boton{width:var(--w);padding-left:0;padding-right:0;white-space:nowrap}
 main a:not(.boton):not(.dia):not(.ips):not(.tipo):not(.boton-grande){color:var(--texto);font-weight:600}
 .fuente{position:fixed;right:20px;bottom:20px;display:flex;gap:30px;align-items:center;z-index:5}
-.fuente button{background:var(--bo);color:#fff;border:0;border-radius:10px;min-width:44px;height:44px;font-family:inherit;font-weight:700;cursor:pointer}
+.fuente button{background:var(--bo);color:#fff;border:0;border-radius:10px;min-width:44px;padding:20px 14px;line-height:1;font-family:inherit;font-weight:700;cursor:pointer}
 #f-menos{font-size:14px}#f-mas{font-size:22px}
+dialog h2{margin:0 0 16px}
+.dlg-fila{display:flex;justify-content:center;flex-wrap:wrap;gap:30px}
 svg.ic{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.barra{display:flex;justify-content:space-between;align-items:center;gap:30px}
+.lista-pag{flex:1;display:flex;flex-direction:column;align-items:center;gap:24px;padding-top:16px}
+.citas{width:100%;max-width:400px;display:flex;flex-direction:column;gap:16px}
+.cita{background:var(--tarj);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.cita h3{margin:0 0 6px;font-size:1.2rem}
+.cita p{margin:0}
+.cita .boton{margin-top:14px}
 </style>
 </head>
 <body>
 <header><h1 tabindex="0">SAAM</h1><div class="acciones"><button type="button" id="tema" aria-pressed="false">Modo oscuro</button><button type="button" onclick="abrir('d-cs')">Cerrar sesión</button></div></header>
 <main class="pagina">
- <p class="eps" tabindex="0">EPS B</p>
- <div class="centro">
- <section class="tarjeta clara">
- <h2 tabindex="0">Cita agendada</h2>
- </section>
+ <div class="barra"><p class="eps" tabindex="0">EPS B</p><a class="boton claro" href="menu-principal.html">Volver</a></div>
+ <div class="lista-pag">
+ <h2 tabindex="0">Mis citas</h2>
+ <div class="citas">
+ <article class="cita"><h3 tabindex="0">IPS A</h3><p tabindex="0">Dirección: Dirección de la IPS A</p><p tabindex="0">Fecha: 20 de noviembre de 2026</p><p tabindex="0">Hora: 09:00 - 10:00</p><p tabindex="0">Tipo de cita: Médica</p><button type="button" class="boton rojo" data-cancelar>Cancelar</button></article>
+ <article class="cita"><h3 tabindex="0">IPS B</h3><p tabindex="0">Dirección: Dirección de la IPS B</p><p tabindex="0">Fecha: 24 de noviembre de 2026</p><p tabindex="0">Hora: 10:00 - 11:00</p><p tabindex="0">Tipo de cita: Odontológica</p><button type="button" class="boton rojo" data-cancelar>Cancelar</button></article>
+ </div>
  </div>
 </main>
+<dialog id="d-cc"><p tabindex="0">¿Confirma la cancelación de la cita?</p><div class="dlg-fila"><button type="button" class="boton rojo" id="si-cc">Sí cancelar cita</button><button type="button" autofocus class="boton oscuro" onclick="this.closest('dialog').close()">No cancelar cita</button></div></dialog>
 <dialog id="d-cs"><p tabindex="0">¿Confirma el cierre de sesión?</p><div class="dlg-botones"><a class="boton rojo" href="index.html">Cerrar Sesión</a><button type="button" autofocus class="boton oscuro" onclick="this.closest('dialog').close()">Cancelar</button></div></dialog>
 <div class="fuente"><button type="button" id="f-menos" aria-label="Disminuir tamaño de letra">A</button><button type="button" id="f-mas" aria-label="Aumentar tamaño de letra">A</button></div>
 <script>
@@ -75,7 +88,9 @@ function s(v){v=Math.max(70,Math.min(160,v));r.style.fontSize=v+'%';try{sessionS
 document.getElementById('f-mas').addEventListener('click',function(){s(g()+10)});
 document.getElementById('f-menos').addEventListener('click',function(){s(g()-10)})})();
 function abrir(id){document.getElementById(id).showModal()}
-setTimeout(function(){location.href='menu-principal.html'},3000);
+(function(){var t=null,d=document.getElementById('d-cc');
+document.querySelectorAll('[data-cancelar]').forEach(function(b){b.addEventListener('click',function(){t=b.closest('.cita');abrir('d-cc')})});
+document.getElementById('si-cc').addEventListener('click',function(){if(t)t.remove();t=null;d.close()})})();
 </script>
 </body>
 </html>
